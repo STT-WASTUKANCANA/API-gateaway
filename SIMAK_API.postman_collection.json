@@ -1,0 +1,237 @@
+{
+  "info": {
+    "name": "SIMAK API",
+    "description": "API Gateway untuk Sistem Informasi Akademik Mahasiswa",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Mahasiswa",
+      "item": [
+        {
+          "name": "List Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa?search=Andi",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Andi"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Mahasiswa by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/1",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Mahasiswa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nm_pd\": \"Test Mahasiswa\",\n  \"jk\": \"L\",\n  \"nik\": \"3276070700000007\",\n  \"nisn\": \"1234567896\",\n  \"tmpt_lahir\": \"Jakarta\",\n  \"tgl_lahir\": \"2002-07-20\",\n  \"id_agama\": 1,\n  \"email\": \"test@example.com\",\n  \"npwp\": \"00.000.000.0-000.000\",\n  \"kecamatan\": \"Test Kec\",\n  \"kabupaten\": \"Test Kab\",\n  \"golongandarah\": \"O\",\n  \"nik_ayah\": \"3276017000000001\",\n  \"nik_ibu\": \"3276017100000002\",\n  \"tpt_lahir_ayah\": \"Jakarta\",\n  \"tpt_lahir_ibu\": \"Jakarta\",\n  \"pekerjaan_ayah\": \"Wiraswasta\",\n  \"pekerjaan_ibu\": \"Ibu Rumah Tangga\",\n  \"alamat_ayah\": \"Jl. Test No.1\",\n  \"alamat_ibu\": \"Jl. Test No.2\",\n  \"rt_ayah\": \"001\",\n  \"rw_ayah\": \"002\",\n  \"kode_pos_ayah\": \"12345\",\n  \"rt_ibu\": \"001\",\n  \"rw_ibu\": \"002\",\n  \"kode_pos_ibu\": \"12345\",\n  \"size\": \"M\",\n  \"facebook\": \"facebook.com/test\",\n  \"instagram\": \"instagram.com/test\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mahasiswa",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa"]
+            }
+          }
+        },
+        {
+          "name": "Update Mahasiswa",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"updated@example.com\",\n  \"telepon_seluler\": \"081234567890\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/1",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Mahasiswa",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/5",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "5"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mahasiswa PT",
+      "item": [
+        {
+          "name": "List Riwayat PT per Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/1/pt?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "1", "pt"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Riwayat PT by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa_pt/101",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa_pt", "101"]
+            }
+          }
+        },
+        {
+          "name": "Create Riwayat PT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nipd\": \"2024123456\",\n  \"id_feeder\": \"FEED-NEW-001\",\n  \"id_sms\": 11,\n  \"id_sp\": 1,\n  \"tgl_masuk_sp\": \"2024-09-01\",\n  \"id_jns_daftar\": 1,\n  \"status\": 0,\n  \"email_studen\": \"student@university.ac.id\",\n  \"id_beasiswa\": 0,\n  \"kode_pendaftaran\": \"PD999\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mahasiswa/1/pt",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa", "1", "pt"]
+            }
+          }
+        },
+        {
+          "name": "Update Riwayat PT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": 1,\n  \"email_studen\": \"newemail@university.ac.id\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mahasiswa_pt/101",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa_pt", "101"]
+            }
+          }
+        },
+        {
+          "name": "Delete Riwayat PT",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mahasiswa_pt/105",
+              "host": ["{{base_url}}"],
+              "path": ["mahasiswa_pt", "105"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}

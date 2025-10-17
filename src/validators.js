@@ -1,0 +1,50 @@
+import Joi from 'joi';
+
+export const mahasiswaSchema = Joi.object({
+  nm_pd: Joi.string().max(50).required(),
+  jk: Joi.string().valid('L', 'P').default('L'),
+  nik: Joi.string().length(16).required(),
+  nisn: Joi.string().length(10).required(),
+  tmpt_lahir: Joi.string().max(20).optional().allow(null, ''),
+  tgl_lahir: Joi.date().iso().required(),
+  id_agama: Joi.number().integer().optional().allow(null),
+  email: Joi.string().email().max(50).optional().allow(null, ''),
+  a_terima_kps: Joi.number().integer().valid(0,1).optional().allow(null),
+  no_kps: Joi.string().max(40).optional().allow(null, ''),
+  kewarganegaraan: Joi.string().length(2).optional().allow(null, ''),
+  npwp: Joi.string().max(25).default(''),
+  kecamatan: Joi.string().max(50).default(''),
+  kabupaten: Joi.string().max(50).default(''),
+  golongandarah: Joi.string().max(2).default(''),
+  nik_ayah: Joi.string().max(16).default(''),
+  nik_ibu: Joi.string().max(16).default(''),
+  tpt_lahir_ayah: Joi.string().max(25).default(''),
+  tpt_lahir_ibu: Joi.string().max(25).default(''),
+  pekerjaan_ayah: Joi.string().max(50).default(''),
+  pekerjaan_ibu: Joi.string().max(50).default(''),
+  alamat_ayah: Joi.string().default(''),
+  alamat_ibu: Joi.string().default(''),
+  rt_ayah: Joi.string().max(3).default(''),
+  rw_ayah: Joi.string().max(3).default(''),
+  kode_pos_ayah: Joi.string().max(7).default(''),
+  rt_ibu: Joi.string().max(3).default(''),
+  rw_ibu: Joi.string().max(3).default(''),
+  kode_pos_ibu: Joi.string().max(7).default(''),
+  size: Joi.string().max(3).default(''),
+  facebook: Joi.string().max(100).default(''),
+  instagram: Joi.string().max(100).default('')
+});
+
+export const mahasiswaPtSchema = Joi.object({
+  nipd: Joi.string().max(18).required(),
+  id_sms: Joi.number().integer().optional().allow(null),
+  id_sp: Joi.number().integer().optional().allow(null),
+  tgl_masuk_sp: Joi.date().iso().optional().allow(null),
+  id_jns_daftar: Joi.number().integer().optional().allow(null),
+  id_jns_keluar: Joi.string().length(1).optional().allow(null),
+  status: Joi.number().integer().valid(0,1,2,3,4).default(0),
+  id_feeder: Joi.string().max(255).required(),
+  email_studen: Joi.string().email().max(50).default(''),
+  id_beasiswa: Joi.number().integer().default(0),
+  kode_pendaftaran: Joi.string().max(8).default('')
+});
