@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package hrm;
+
+option go_package = "github.com/STT-WASTUKANCANA/simak/proto/hrm";
+
+// HRM Service Definition
+service HRMService {
+  // Dosen CRUD Operations
+  rpc CreateDosen(CreateDosenRequest) returns (DosenResponse);
+  rpc GetDosen(GetDosenRequest) returns (DosenResponse);
+  rpc ListDosen(ListDosenRequest) returns (ListDosenResponse);
+  rpc UpdateDosen(UpdateDosenRequest) returns (DosenResponse);
+  rpc DeleteDosen(DeleteDosenRequest) returns (DeleteDosenResponse);
+  
+  // Health Check
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Messages
+message Dosen {
+  int32 id_dosen = 1;
+  string nidn = 2;
+  string nip = 3;
+  string nik = 4;
+  string nama_dosen = 5;
+  string gelar_depan = 6;
+  string gelar_belakang = 7;
+  string jenis_kelamin = 8; // L or P
+  string tempat_lahir = 9;
+  string tanggal_lahir = 10;
+  int32 id_agama = 11;
+  string email_institusi = 12;
+  string telepon_seluler = 13;
+  int32 is_active = 14;
+  string created_at = 15;
+  string updated_at = 16;
+}
+
+message CreateDosenRequest {
+  string nidn = 1;
+  string nama_dosen = 2;
+  string gelar_depan = 3;
+  string gelar_belakang = 4;
+  string jenis_kelamin = 5;
+  string tempat_lahir = 6;
+  string tanggal_lahir = 7;
+  int32 id_agama = 8;
+  string nik = 9;
+  string email_institusi = 10;
+  string telepon_seluler = 11;
+}
+
+message GetDosenRequest {
+  int32 id_dosen = 1;
+}
+
+message ListDosenRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+  string search = 3;
+}
+
+message ListDosenResponse {
+  repeated Dosen dosen_list = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message UpdateDosenRequest {
+  int32 id_dosen = 1;
+  string nama_dosen = 2;
+  string gelar_depan = 3;
+  string gelar_belakang = 4;
+  string jenis_kelamin = 5;
+  string tempat_lahir = 6;
+  string tanggal_lahir = 7;
+  int32 id_agama = 8;
+  string email_institusi = 9;
+  string telepon_seluler = 10;
+}
+
+message DeleteDosenRequest {
+  int32 id_dosen = 1;
+}
+
+message DeleteDosenResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message DosenResponse {
+  Dosen dosen = 1;
+  string message = 2;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  string status = 1;
+  string service = 2;
+  string timestamp = 3;
+}
